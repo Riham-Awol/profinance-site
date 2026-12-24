@@ -1,27 +1,3 @@
-// import { Typography, List } from 'antd';
-
-// const services = [
-//   'Tax Consultation',
-//   'Financial Auditing',
-//   'Payroll Management',
-//   'Bookkeeping',
-//   'Business Advisory',
-// ];
-
-// export default function Services() {
-//   return (
-//     <div>
-//       <Typography.Title level={2}>Our Services</Typography.Title>
-//       <List
-//         bordered
-//         dataSource={services}
-//         renderItem={item => <List.Item>{item}</List.Item>}
-//       />
-//     </div>
-//   );
-// }
-
-
 import {
   Calculator,
   FileSearch,
@@ -34,6 +10,8 @@ import {
   Shield,
   Award,
 } from "lucide-react"
+import { Link } from "react-router-dom"
+import { contactLink, slugify } from "../data/company"
 import "./Services.css"
 
 const servicesData = [
@@ -175,7 +153,7 @@ export default function Services() {
       </section>
 
       {/* Services Grid */}
-      <section className="services-grid-section">
+      <section id="pricing" className="services-grid-section">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">
@@ -192,6 +170,7 @@ export default function Services() {
               return (
                 <div
                   key={index}
+                  id={slugify(service.title)}
                   className={`service-card ${service.popular ? "service-card-popular" : ""}`}
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
@@ -218,10 +197,14 @@ export default function Services() {
 
                   <div className="service-footer">
                     <div className="service-price">{service.price}</div>
-                    <button className="service-button">
+                    <Link
+                      to={contactLink(service.title)}
+                      className="service-button"
+                      aria-label={`Get started with ${service.title}`}
+                    >
                       Get Started
                       <ArrowRight size={16} />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               )
@@ -290,11 +273,13 @@ export default function Services() {
               Contact us today for a free consultation and discover how our services can benefit your business.
             </p>
             <div className="services-cta-buttons">
-              <button className="cta-button-primary">
+              <Link to="/contact" className="cta-button-primary">
                 Schedule Consultation
                 <ArrowRight size={20} />
-              </button>
-              <button className="cta-button-secondary">View Pricing Details</button>
+              </Link>
+              <Link to="/services#pricing" className="cta-button-secondary">
+                View Pricing Details
+              </Link>
             </div>
           </div>
         </div>

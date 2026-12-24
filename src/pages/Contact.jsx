@@ -1,55 +1,26 @@
-// import { Form, Input, Button, Typography } from 'antd';
-
-// export default function Contact() {
-//   const onFinish = (values) => {
-//     console.log('Contact form submitted:', values);
-//   };
-
-//   return (
-//     <div>
-//       <Typography.Title level={2}>Contact Us</Typography.Title>
-//       <Form layout="vertical" onFinish={onFinish}>
-//         <Form.Item label="Name" name="name" rules={[{ required: true, message: 'Please enter your name' }]}> 
-//           <Input />
-//         </Form.Item>
-//         <Form.Item label="Email" name="email" rules={[{ required: true, message: 'Please enter your email' }]}> 
-//           <Input type="email" />
-//         </Form.Item>
-//         <Form.Item label="Message" name="message" rules={[{ required: true, message: 'Please enter a message' }]}> 
-//           <Input.TextArea rows={4} />
-//         </Form.Item>
-//         <Form.Item>
-//           <Button type="primary" htmlType="submit">Submit</Button>
-//         </Form.Item>
-//       </Form>
-//     </div>
-//   );
-// }
-
-
-"use client"
-
 import { useState } from "react"
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, User, MessageSquare, Calendar, ArrowRight } from "lucide-react"
+import { useSearchParams } from "react-router-dom"
+import { company, serviceNames } from "../data/company"
 import "./Contact.css"
 
 const contactInfo = [
   {
     icon: Phone,
     title: "Phone",
-    details: ["+1 (555) 123-4567", "+1 (555) 987-6543"],
+    details: [company.phone, "+1 (555) 987-6543"],
     description: "Call us during business hours",
   },
   {
     icon: Mail,
     title: "Email",
-    details: ["info@profinance.com", "support@profinance.com"],
+    details: [company.email, company.supportEmail],
     description: "We'll respond within 24 hours",
   },
   {
     icon: MapPin,
     title: "Office",
-    details: ["123 Financial District", "New York, NY 10004"],
+    details: company.addressLines,
     description: "Visit us for in-person consultation",
   },
   {
@@ -60,24 +31,16 @@ const contactInfo = [
   },
 ]
 
-const serviceOptions = [
-  "Tax Consultation",
-  "Financial Auditing",
-  "Payroll Management",
-  "Bookkeeping",
-  "Business Advisory",
-  "General Inquiry",
-]
+const serviceOptions = [...serviceNames, "General Inquiry"]
+
+const emptyForm = { name: "", email: "", phone: "", service: "", message: "" }
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
+  const [searchParams] = useSearchParams()
+  const [formData, setFormData] = useState(() => {
+    const service = searchParams.get("service")
+    return { ...emptyForm, service: serviceOptions.includes(service) ? service : "" }
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [errors, setErrors] = useState({})
 
@@ -117,28 +80,15 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
 
     if (!validateForm()) {
       return
     }
 
-    setIsSubmitting(true)
-
-    // Simulate API call
-    setTimeout(() => {
-      console.log("Contact form submitted:", formData)
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        service: "",
-        message: "",
-      })
-    }, 2000)
+    setIsSubmitted(true)
+    setFormData(emptyForm)
   }
 
   if (isSubmitted) {
@@ -152,7 +102,7 @@ export default function Contact() {
               </div>
               <h1 className="success-title">Thank You!</h1>
               <p className="success-message">
-                Your message has been sent successfully. We'll get back to you within 24 hours.
+                This is a demo website, so your message was not sent or stored.
               </p>
               <button className="success-button" onClick={() => setIsSubmitted(false)}>
                 Send Another Message
@@ -226,7 +176,7 @@ export default function Contact() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="contact-form">
+              <form onSubmit={handleSubmit} className="contact-form" noValidate>
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name" className="form-label">
@@ -236,13 +186,19 @@ export default function Contact() {
                     <input
                       type="text"
                       id="name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       className={`form-input ${errors.name ? "form-input-error" : ""}`}
                       placeholder="Enter your full name"
                     />
-                    {errors.name && <span className="form-error">{errors.name}</span>}
+                    {errors.name && (
+                      <span id="name-error" className="form-error" role="alert">
+                        {errors.name}
+                      </span>
+                    )}
                   </div>
 
                   <div className="form-group">
@@ -253,13 +209,19 @@ export default function Contact() {
                     <input
                       type="email"
                       id="email"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       className={`form-input ${errors.email ? "form-input-error" : ""}`}
                       placeholder="Enter your email address"
                     />
-                    {errors.email && <span className="form-error">{errors.email}</span>}
+                    {errors.email && (
+                      <span id="email-error" className="form-error" role="alert">
+                        {errors.email}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -309,6 +271,8 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="message"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
@@ -316,21 +280,16 @@ export default function Contact() {
                     className={`form-textarea ${errors.message ? "form-input-error" : ""}`}
                     placeholder="Tell us about your needs and how we can help you..."
                   ></textarea>
-                  {errors.message && <span className="form-error">{errors.message}</span>}
+                  {errors.message && (
+                      <span id="message-error" className="form-error" role="alert">
+                        {errors.message}
+                      </span>
+                    )}
                 </div>
 
-                <button type="submit" disabled={isSubmitting} className="form-submit-button">
-                  {isSubmitting ? (
-                    <>
-                      <div className="spinner"></div>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <Send size={16} />
-                    </>
-                  )}
+                <button type="submit" className="form-submit-button">
+                  Send Message
+                  <Send size={16} />
                 </button>
               </form>
             </div>
@@ -342,14 +301,14 @@ export default function Contact() {
                   <MapPin size={48} />
                   <h3>Visit Our Office</h3>
                   <p>
-                    123 Financial District
+                    {company.addressLines[0]}
                     <br />
-                    New York, NY 10004
+                    {company.addressLines[1]}
                   </p>
-                  <button className="map-button">
+                  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="map-button">
                     Get Directions
                     <ArrowRight size={16} />
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -359,14 +318,14 @@ export default function Contact() {
                   For urgent matters or immediate assistance, don't hesitate to call us directly.
                 </p>
                 <div className="quick-contact">
-                  <button className="quick-contact-button phone-button">
+                  <a href={company.phoneHref} className="quick-contact-button phone-button">
                     <Phone size={20} />
                     Call Now
-                  </button>
-                  <button className="quick-contact-button email-button">
+                  </a>
+                  <a href={`mailto:${company.email}`} className="quick-contact-button email-button">
                     <Mail size={20} />
                     Email Us
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>

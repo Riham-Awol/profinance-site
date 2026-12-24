@@ -1,4 +1,5 @@
 import { Shield, FileText, AlertTriangle, CheckCircle } from "lucide-react"
+import { Link } from "react-router-dom"
 import "./TermsOfService.css"
 
 const sections = [
@@ -160,9 +161,9 @@ export default function TermsOfService() {
                 <ul className="terms-nav">
                   {sections.map((section, index) => (
                     <li key={index}>
-                      <a href={`#section-${index}`} className="nav-link">
+                      <Link to={`/termsOfService#section-${index}`} className="nav-link">
                         {section.title}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -171,7 +172,9 @@ export default function TermsOfService() {
                   <Shield size={32} />
                   <h4>Questions?</h4>
                   <p>Contact our legal team for clarification on any terms.</p>
-                  <button className="sidebar-button">Contact Us</button>
+                  <Link to="/contact" className="sidebar-button">
+                    Contact Us
+                  </Link>
                 </div>
               </div>
             </div>
@@ -205,8 +208,12 @@ export default function TermsOfService() {
               these Terms of Service.
             </p>
             <div className="agreement-buttons">
-              <button className="agreement-button-primary">I Understand and Agree</button>
-              <button className="agreement-button-secondary">Download PDF Copy</button>
+              <Link to="/" className="agreement-button-primary">
+                I Understand and Agree
+              </Link>
+              <button type="button" className="agreement-button-secondary" onClick={() => window.print()}>
+                Print or Save as PDF
+              </button>
             </div>
           </div>
         </div>

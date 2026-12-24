@@ -1,4 +1,6 @@
 import { Shield, Lock, Eye, Database, UserCheck } from "lucide-react"
+import { Link } from "react-router-dom"
+import { company } from "../data/company"
 import "./PrivacyPolicy.css"
 
 const privacySections = [
@@ -268,19 +270,23 @@ export default function PrivacyPolicy() {
                 <strong>Privacy Officer:</strong> Sarah Johnson, CPA
               </div>
               <div className="contact-item">
-                <strong>Email:</strong> privacy@profinance.com
+                <strong>Email:</strong> privacy@profinance.example
               </div>
               <div className="contact-item">
-                <strong>Phone:</strong> +1 (555) 123-4567 ext. 101
+                <strong>Phone:</strong> {company.phone} ext. 101
               </div>
               <div className="contact-item">
-                <strong>Mail:</strong> 123 Financial District, New York, NY 10004
+                <strong>Mail:</strong> {company.addressLines.join(", ")}
               </div>
             </div>
 
             <div className="contact-buttons">
-              <button className="contact-button-primary">Contact Privacy Officer</button>
-              <button className="contact-button-secondary">Download Privacy Policy</button>
+              <Link to="/contact" className="contact-button-primary">
+                Contact Privacy Officer
+              </Link>
+              <button type="button" className="contact-button-secondary" onClick={() => window.print()}>
+                Print or Save as PDF
+              </button>
             </div>
           </div>
         </div>

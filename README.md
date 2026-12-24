@@ -4,7 +4,7 @@
 
 **Responsive website for financial services, investment solutions and market insights.**
 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Ant Design](https://img.shields.io/badge/Ant_Design-0170FE?style=flat-square&logo=antdesign&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Ant Design](https://img.shields.io/badge/Ant_Design-0170FE?style=flat-square&logo=antdesign&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white)
 
 </div>
 
@@ -15,14 +15,18 @@ ProFinance is a clean, easy-to-navigate website for a financial services firm. I
 
 ## Features
 
-- Home, About, Services, FAQ, Contact and Privacy Policy pages
-- Page routing with React Router
-- UI components from Material UI and Ant Design
+- Home, About, Services, FAQ, Contact, Privacy Policy and Terms of Service pages
+- Searchable FAQ with category filters
+- "Get Started" on a service opens the contact form with that service selected
+- Page routing with React Router, using hash URLs so links survive a refresh on static hosting
+- Navigation, icons and phone menu from Ant Design, and page icons from Lucide
 - Fully responsive layout
+
+ProFinance is a fictional company. The contact and newsletter forms are demos: they check the fields but don't send or store anything.
 
 ## Tech stack
 
-React · Vite · Tailwind CSS · Material UI · Ant Design · React Router
+React · Vite · CSS · Ant Design · React Router
 
 ## Run locally
 
@@ -33,6 +37,10 @@ npm install
 npm run dev
 # open http://localhost:5173
 ```
+
+## Deploy
+
+Every push to `main` is linted, built and published to GitHub Pages by [`deploy.yml`](.github/workflows/deploy.yml). In a new copy of this repository, first set **Settings → Pages → Source** to **GitHub Actions**.
 
 ---
 

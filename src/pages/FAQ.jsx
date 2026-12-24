@@ -1,7 +1,7 @@
-"use client"
-
 import { useState } from "react"
 import { ChevronDown, ChevronUp, HelpCircle, Search, Phone, Mail } from "lucide-react"
+import { Link } from "react-router-dom"
+import { company } from "../data/company"
 import "./FAQ.css"
 
 const faqCategories = [
@@ -137,12 +137,8 @@ export default function FAQ() {
   const [openItems, setOpenItems] = useState({})
   const [selectedCategory, setSelectedCategory] = useState("All")
 
-  const toggleItem = (categoryIndex, questionIndex) => {
-    const key = `${categoryIndex}-${questionIndex}`
-    setOpenItems((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }))
+  const toggleItem = (question) => {
+    setOpenItems((prev) => ({ ...prev, [question]: !prev[question] }))
   }
 
   const filteredCategories = faqCategories.filter((category) => {
@@ -195,6 +191,7 @@ export default function FAQ() {
               <input
                 type="text"
                 placeholder="Search for answers..."
+                aria-label="Search the FAQ"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="search-input"
@@ -206,6 +203,7 @@ export default function FAQ() {
                 <button
                   key={index}
                   onClick={() => setSelectedCategory(category)}
+                  aria-pressed={selectedCategory === category}
                   className={`category-filter ${selectedCategory === category ? "active" : ""}`}
                 >
                   {category}
@@ -227,8 +225,8 @@ export default function FAQ() {
             </div>
           ) : (
             <div className="faq-categories">
-              {filteredCategories.map((category, categoryIndex) => (
-                <div key={categoryIndex} className="faq-category">
+              {filteredCategories.map((category) => (
+                <div key={category.category} className="faq-category">
                   <h2 className="category-title">{category.category}</h2>
                   <div className="faq-questions">
                     {category.questions
@@ -238,14 +236,14 @@ export default function FAQ() {
                           q.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           q.answer.toLowerCase().includes(searchTerm.toLowerCase()),
                       )
-                      .map((faq, questionIndex) => {
-                        const key = `${categoryIndex}-${questionIndex}`
-                        const isOpen = openItems[key]
+                      .map((faq) => {
+                        const isOpen = Boolean(openItems[faq.question])
 
                         return (
-                          <div key={questionIndex} className="faq-item">
+                          <div key={faq.question} className="faq-item">
                             <button
-                              onClick={() => toggleItem(categoryIndex, questionIndex)}
+                              onClick={() => toggleItem(faq.question)}
+                              aria-expanded={isOpen}
                               className="faq-question-button"
                             >
                               <span className="faq-question">{faq.question}</span>
@@ -277,14 +275,14 @@ export default function FAQ() {
               Our team is here to help. Contact us directly for personalized assistance.
             </p>
             <div className="faq-cta-buttons">
-              <button className="cta-button-primary">
+              <a href={company.phoneHref} className="cta-button-primary">
                 <Phone size={20} />
                 Call Us Now
-              </button>
-              <button className="cta-button-secondary">
+              </a>
+              <Link to="/contact" className="cta-button-secondary">
                 <Mail size={20} />
-                Send Email
-              </button>
+                Send a Message
+              </Link>
             </div>
           </div>
         </div>

@@ -1,0 +1,58 @@
+.navbar.ant-layout-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #000;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-logo:hover {
+  color: #000;
+}
+
+.navbar-logo-icon {
+  color: #d4aa00;
+}
+
+/* The menu highlights the current page with gold text instead of Ant Design's blue underline. */
+.navbar-menu.ant-menu {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+  border: none;
+  background: transparent;
+}
+
+.navbar-menu.ant-menu .ant-menu-item {
+  background: transparent;
+}
+
+.navbar-menu.ant-menu .ant-menu-item::after {
+  display: none;
+}
+
+.navbar-menu.ant-menu .ant-menu-item a {
+  color: #4a4a4a;
+}
+
+.navbar-menu.ant-menu .ant-menu-item a:hover,
+.navbar-menu.ant-menu .ant-menu-item-selected a {
+  color: #8a6d00;
+}
+
+.navbar-menu.ant-menu .ant-menu-item-selected a {
+  font-weight: 600;
+}

@@ -1,17 +1,5 @@
-// import { Typography } from 'antd';
-
-// export default function About() {
-//   return (
-//     <div>
-//       <Typography.Title level={2}>About Us</Typography.Title>
-//       <Typography.Paragraph>
-//         ProFinance is an experienced team of financial professionals committed to delivering transparent and effective accounting services.
-//       </Typography.Paragraph>
-//     </div>
-//   );
-// }
-
-import { Award, Target, Heart, CheckCircle, TrendingUp, Shield, Clock } from "lucide-react"
+import { Award, Target, Heart, CheckCircle, Shield, Clock } from "lucide-react"
+import { Link } from "react-router-dom"
 import "./About.css"
 
 const teamMembers = [
@@ -31,15 +19,9 @@ const teamMembers = [
   {
     name: "Emily Rodriguez",
     role: "Investment Analyst",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
     description: "Market analysis expert specializing in portfolio management and risk assessment strategies.",
   },
-//   {
-//     name: "David Thompson",
-//     role: "Business Consultant",
-//     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-//     description: "Helping businesses optimize their financial operations and achieve sustainable growth.",
-//   },
 ]
 
 const values = [
@@ -60,11 +42,6 @@ const values = [
     description:
       "Every solution is tailored to your unique needs and circumstances, putting you at the center of everything we do.",
   },
-//   {
-//     icon: TrendingUp,
-//     title: "Innovation",
-//     description: "We leverage the latest financial tools and strategies to provide cutting-edge solutions.",
-//   },
 ]
 
 const achievements = [
@@ -179,7 +156,7 @@ export default function About() {
             {teamMembers.map((member, index) => (
               <div key={index} className="team-card" style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className="team-image">
-                  <img src={member.image || "/placeholder.svg"} alt={member.name} />
+                  <img src={member.image} alt={member.name} loading="lazy" />
                 </div>
                 <div className="team-info">
                   <h3 className="team-name">{member.name}</h3>
@@ -248,10 +225,10 @@ export default function About() {
             <p className="about-cta-description">
               Join hundreds of satisfied clients who trust ProFinance with their financial future.
             </p>
-            <button className="about-cta-button">
+            <Link to="/contact" className="about-cta-button">
               Get Started Today
               <CheckCircle className="btn-icon" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
